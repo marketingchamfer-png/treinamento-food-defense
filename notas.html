@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Notas · Treinamento Food Defense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#003366;--laranja:#F5A800;--cinza:#333;--c2:#5b6470;--claro:#F2F2F2;--linha:#e3e7ec;--ok:#1f8a5b;--erro:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--cinza);background:#f6f7f9;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+header{background:var(--azul);color:#fff;padding:22px 40px;display:flex;align-items:center;gap:24px}
+header img{height:30px}
+header h1{font:800 20px Montserrat;letter-spacing:-.01em;padding-left:24px;border-left:1px solid rgba(255,255,255,.25)}
+header .acoes{margin-left:auto;display:flex;gap:10px}
+.btn{height:42px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font-weight:600;font-size:14px}
+.b1{background:var(--laranja);color:#021d3a}.b2{background:rgba(255,255,255,.12);color:#fff}
+main{max-width:1280px;margin:0 auto;padding:32px 40px 60px}
+#login{max-width:420px;margin:80px auto;background:#fff;border-radius:20px;padding:36px;box-shadow:0 10px 40px rgba(0,30,60,.08)}
+#login h2{font:800 24px Montserrat;color:var(--azul);margin-bottom:8px}
+#login p{color:var(--c2);font-size:15px;line-height:1.5;margin-bottom:22px}
+#login input{width:100%;height:50px;border:2px solid var(--linha);border-radius:12px;padding:0 16px;font-size:16px;outline:none;margin-bottom:14px}
+#login input:focus{border-color:var(--azul)}
+#login .btn{width:100%;height:50px;background:var(--azul);color:#fff;font-size:15px}
+#lerr{color:var(--erro);font-size:14px;font-weight:600;min-height:20px;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi{background:#fff;border-radius:16px;padding:20px 22px;border:1px solid var(--linha)}
+.kpi span{font-size:13px;font-weight:600;color:var(--c2);text-transform:uppercase;letter-spacing:.06em}
+.kpi b{display:block;font:800 36px Montserrat;color:var(--azul);margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi.ok b{color:var(--ok)}.kpi.no b{color:var(--erro)}
+.filtros{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.filtros input,.filtros select{height:44px;border:1px solid var(--linha);border-radius:12px;padding:0 14px;background:#fff;font-size:14px}
+.filtros input{flex:1;min-width:220px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--linha)}
+th{text-align:left;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--c2);padding:14px 16px;background:#fafbfc;border-bottom:1px solid var(--linha);cursor:pointer;user-select:none;white-space:nowrap}
+td{padding:13px 16px;border-bottom:1px solid var(--linha);font-size:14.5px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;font-weight:600}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.pill.ok{background:#e3f4ec;color:var(--ok)}.pill.no{background:#fdecea;color:var(--erro)}
+.hist{color:var(--c2);font-size:13px}
+.vazio{text-align:center;padding:48px;color:var(--c2)}
+.info{font-size:13px;color:var(--c2);margin-top:12px}
+.tbl{overflow-x:auto;border-radius:16px}
+@media(max-width:760px){header{flex-wrap:wrap;padding:18px 20px}header h1{font-size:16px}main{padding:20px}.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:28px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo-branco.png" alt="Chamfer">
+  <h1>Notas · Treinamento Food Defense</h1>
+  <div class="acoes" id="acoes" hidden>
+    <button class="btn b2" id="btnAtualizar">Atualizar</button>
+    <button class="btn b1" id="btnCsv">Baixar planilha (CSV)</button>
+  </div>
+</header>
+<main>
+  <form id="login">
+    <h2>Acesso restrito</h2>
+    <p>Painel do RH e da Qualidade. Digite a senha definida no Apps Script.</p>
+    <input type="password" id="senha" placeholder="Senha" autocomplete="current-password">
+    <button class="btn" type="submit">Entrar</button>
+    <div id="lerr"></div>
+  </form>
+
+  <section id="painel" hidden>
+    <div class="kpis">
+      <div class="kpi"><span>Participantes</span><b id="kPart">0</b></div>
+      <div class="kpi ok"><span>Aprovados</span><b id="kAprov">0</b></div>
+      <div class="kpi no"><span>Ainda não aprovados</span><b id="kPend">0</b></div>
+      <div class="kpi"><span>Média (melhor nota)</span><b id="kMedia">0</b></div>
+    </div>
+    <div class="filtros">
+      <input id="busca" placeholder="Buscar por nome ou matrícula">
+      <select id="fSetor"><option value="">Todos os setores</option></select>
+      <select id="fSit"><option value="">Todas as situações</option><option>Aprovado</option><option>Não aprovado</option></select>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr>
+        <th data-k="nome">Colaborador</th><th data-k="matricula">Matrícula</th><th data-k="setor">Setor</th>
+        <th data-k="melhor">Melhor nota</th><th data-k="situacao">Situação</th><th data-k="tentativas">Tentativas</th><th data-k="ultima">Última tentativa</th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+    <p class="info" id="info"></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtNota = n => Number(n).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fmtData = d => d ? new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '';
+let linhas = [], pessoas = [], ord = {k:'nome', dir:1}, senha = sessionStorage.getItem('fd-senha') || '';
+
+const DEMO = new URLSearchParams(location.search).has('demo');
+async function carrega(){
+  if(DEMO){ linhas = demo(); return true; }
+  if(!ENDPOINT){ $('#lerr').textContent = 'A URL do Apps Script ainda não foi colada em config.js.'; return false; }
+  const r = await fetch(ENDPOINT + '?key=' + encodeURIComponent(senha));
+  const j = await r.json();
+  if(!j.ok){ $('#lerr').textContent = j.erro === 'senha' ? 'Senha incorreta.' : 'Erro: ' + j.erro; return false; }
+  linhas = j.linhas; return true;
+}
+function agrupa(){
+  const m = new Map();
+  for(const l of linhas){
+    const id = (String(l.matricula).trim() || '') + '|' + String(l.nome).trim().toLowerCase();
+    if(!m.has(id)) m.set(id, {nome:l.nome, matricula:l.matricula, setor:l.setor, tent:[]});
+    m.get(id).tent.push(l);
+  }
+  pessoas = [...m.values()].map(p=>{
+    p.tent.sort((a,b)=>new Date(a.data)-new Date(b.data));
+    p.melhor = Math.max(...p.tent.map(t=>Number(t.nota)));
+    p.situacao = p.melhor >= (typeof NOTA_MINIMA!=='undefined'?NOTA_MINIMA:8) ? 'Aprovado' : 'Não aprovado';
+    p.tentativas = p.tent.length; p.ultima = p.tent.at(-1).data; p.setor = p.tent.at(-1).setor;
+    return p;
+  });
+  const setores = [...new Set(pessoas.map(p=>p.setor))].sort();
+  $('#fSetor').innerHTML = '<option value="">Todos os setores</option>' + setores.map(s=>`<option>${esc(s)}</option>`).join('');
+}
+function render(){
+  const q = $('#busca').value.trim().toLowerCase(), st = $('#fSetor').value, si = $('#fSit').value;
+  const lista = pessoas.filter(p => (!q || (p.nome+' '+p.matricula).toLowerCase().includes(q)) && (!st || p.setor===st) && (!si || p.situacao===si))
+    .sort((a,b)=>{ const x=a[ord.k], y=b[ord.k]; return (typeof x==='number' ? x-y : String(x).localeCompare(String(y),'pt-BR')) * ord.dir; });
+  const ap = pessoas.filter(p=>p.situacao==='Aprovado').length;
+  $('#kPart').textContent = pessoas.length; $('#kAprov').textContent = ap; $('#kPend').textContent = pessoas.length - ap;
+  $('#kMedia').textContent = pessoas.length ? fmtNota(pessoas.reduce((s,p)=>s+p.melhor,0)/pessoas.length) : '–';
+  $('#tb').innerHTML = lista.length ? lista.map(p=>`<tr>
+    <td><b>${esc(p.nome)}</b>${p.tentativas>1?`<div class="hist">Notas: ${p.tent.map(t=>fmtNota(t.nota)).join(' → ')}</div>`:''}</td>
+    <td>${esc(p.matricula)}</td><td>${esc(p.setor)}</td><td class="num">${fmtNota(p.melhor)}</td>
+    <td><span class="pill ${p.situacao==='Aprovado'?'ok':'no'}">${p.situacao}</span></td>
+    <td class="num">${p.tentativas}</td><td>${fmtData(p.ultima)}</td></tr>`).join('')
+    : '<tr><td colspan="7" class="vazio">Nenhum registro encontrado.</td></tr>';
+  $('#info').textContent = `${linhas.length} tentativa(s) registradas. Atualizado em ${new Date().toLocaleString('pt-BR')}.`;
+}
+async function entra(){
+  $('#lerr').textContent = '';
+  try{ if(!await carrega()) return; }catch(e){ $('#lerr').textContent = 'Não foi possível conectar à planilha.'; return; }
+  sessionStorage.setItem('fd-senha', senha);
+  $('#login').hidden = true; $('#painel').hidden = false; $('#acoes').hidden = false;
+  agrupa(); render();
+}
+$('#login').onsubmit = e => { e.preventDefault(); senha = $('#senha').value; entra(); };
+$('#btnAtualizar').onclick = entra;
+['busca','fSetor','fSit'].forEach(id => $('#'+id).addEventListener('input', render));
+document.querySelectorAll('th').forEach(th => th.onclick = () => { const k = th.dataset.k; ord = {k, dir: ord.k===k ? -ord.dir : 1}; render(); });
+$('#btnCsv').onclick = () => {
+  const cab = ['Data/hora','Nome','Matrícula','Setor','Nota','Acertos','Situação','Tentativa','Duração (min)','Questões erradas'];
+  const rows = linhas.map(l=>[fmtData(l.data),l.nome,l.matricula,l.setor,fmtNota(l.nota),l.acertos,l.situacao,l.tentativa,l.duracao,l.erradas]);
+  const csv = '﻿' + [cab,...rows].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download = `notas-food-defense-${new Date().toISOString().slice(0,10)}.csv`; a.click();
+};
+function demo(){
+  const n=['Ana Souza','Bruno Lima','Carla Mendes','Diego Rocha','Elaine Costa','Fábio Alves'], s=['Produção','Qualidade','Logística / Expedição','Produção','Manutenção','Almoxarifado'];
+  const out=[]; n.forEach((x,i)=>{ const notas = i===1 ? [6,9] : i===4 ? [7] : [8+(i%3)];
+    notas.forEach((v,k)=>out.push({data:new Date(Date.now()-(6-i)*36e5+k*6e5).toISOString(),nome:x,matricula:String(1040+i),setor:s[i],nota:v,acertos:v,total:10,situacao:v>=8?'Aprovado':'Reprovado',tentativa:k+1,duracao:12,erradas:''})); });
+  return out;
+}
+if(senha || DEMO) entra();
+</script>
+</body>
+</html>
