@@ -1,12 +1,11 @@
 /* =========================================================
    TREINAMENTO FOOD DEFENSE — CONTEÚDO
-   Base: FG 01 / POP 16 – Food Defense (SGI Chamfer)
-   Edite aqui os textos. index.html (treinamento) e
-   roteiro.html (texto + prompts de imagem) leem este arquivo.
+   Texto FINAL: transcrito sem alterações do arquivo
+   "FG 01_POP 16_Food defense.pptx" (SGI Chamfer), 24 slides.
+   index.html (treinamento) e roteiro.html leem este arquivo.
 
-   Imagens: salve cada imagem gerada em img/ com o nome
-   indicado em "imagem" (ex.: img/slide-02.jpg). Enquanto o
-   arquivo não existir, o slide mostra um ícone no lugar.
+   Cada slide: titulo (opcional), html (texto do slide),
+   imagem (opcional) e prompt da imagem.
    ========================================================= */
 
 const ESTILO_IMAGEM =
@@ -21,289 +20,283 @@ const ESTILO_IMAGEM =
 const SLIDES = [
   {
     id: 1, tipo: "capa",
-    kicker: "Treinamento SGI · POP 16",
-    titulo: "Food Defense",
-    subtitulo: "Defesa dos alimentos: como cada um de nós protege o produto, a empresa e o cliente contra atos intencionais.",
+    titulo: "FOOD DEFENSE",
+    html: `<p class="autor">RAFAELLA OLIVEIRA</p>`,
     imagem: "img/slide-01.jpg",
     prompt: "Dois colaboradores de uniforme azul-marinho e touca ao lado de uma máquina injetora de plástico, retirando baldes brancos com alça e empilhando-os em um palete; um escudo translúcido sutil envolve a cena.",
   },
   {
-    id: 2, tipo: "frase",
-    kicker: "O que é",
-    titulo: "Food Defense",
-    frase: "São os procedimentos adotados para prevenir atos maliciosos e de sabotagem feitos com a intenção de prejudicar a empresa.",
-    nota: "A diferença para os outros programas é a palavra-chave: intenção. Aqui falamos de alguém que quer causar dano de propósito.",
+    id: 2, tipo: "conteudo",
+    html: `<p class="frase">Food Defense são procedimentos adotados para prevenir atos maliciosos e de sabotagem com a intenção de prejudicar a empresa.</p>`,
     imagem: "img/slide-02.jpg",
     prompt: "Mão com luva protegendo, por cima da tampa, um balde branco com alça sobre uma bancada; ao fundo, uma sombra suspeita é barrada por um escudo.",
   },
   {
-    id: 3, tipo: "lista",
-    kicker: "Objetivos",
-    titulo: "Para que serve o programa",
-    itens: [
-      ["Evitar adulterações intencionais", "Ninguém pode mexer no produto, na embalagem ou na matéria-prima com má intenção."],
-      ["Reduzir vulnerabilidades e ganhar resiliência", "Achar os pontos fracos antes de alguém se aproveitar deles e reagir rápido se algo acontecer."],
-      ["Controlar o acesso e verificar com frequência", "Controlar quem entra em materiais, processos, serviços e instalações para dissuadir, detectar e impedir ataques ao abastecimento de alimentos e bebidas."],
-    ],
+    id: 3, tipo: "conteudo",
+    html: `<ul class="bul check">
+      <li>Evitar adulterações intencionais</li>
+      <li>Redução da vulnerabilidade e resiliência</li>
+      <li>Aumentar o controle do acesso a materiais, processos, serviços e instalações, e da realização de exame periódico, oferecendo orientação para dissuadir, detectar e derrotar ataque(s) malicioso(s) no abastecimento de alimentos e bebidas.</li>
+    </ul>`,
     imagem: "img/slide-03.jpg",
     prompt: "Três ícones em círculos: cadeado na frente de um balde com alça, lupa sobre uma planta baixa de galpão e porta fechada com chave.",
   },
   {
-    id: 4, tipo: "frase",
-    kicker: "O plano de Food Defense",
-    titulo: "Estudar e agir",
-    frase: "O plano estuda as ameaças e planeja mitigações para controlar as ameaças significativas.",
-    nota: "Primeiro entendemos o que pode acontecer; depois decidimos o que fazer para que não aconteça.",
+    id: 4, tipo: "conteudo",
+    html: `<p class="frase caps">O PLANO DE DEFENSE ESTUDA AS AMEAÇAS</p>
+      <p class="frase caps">E PLANEJA MITIGAÇÕES PARA CONTROLE DE AMEAÇAS SIGNIFICATIVAS</p>`,
     imagem: "img/slide-04.jpg",
     prompt: "Três colaboradores analisando uma planta baixa do galpão presa na parede, com pontos marcados em laranja.",
   },
   {
-    id: 5, tipo: "equacao",
-    kicker: "Como uma sabotagem acontece",
-    titulo: "A fórmula da ameaça",
-    frase: "Uma sabotagem ocorre quando há potencial para isso, a vontade é alta e o risco de ser pego é baixo.",
-    termos: ["Oportunidade", "Motivação", "Medidas de controle"],
-    resultado: "Ameaça",
-    nota: "Os crimes resultam da combinação de oportunidade, motivação e medidas inadequadas de controle. Quando o controle é forte, a ameaça diminui.",
+    id: 5, tipo: "destaque",
+    html: `<p class="frase">Uma sabotagem ocorre quando há potencial para isso, a vontade é alta e o risco de ser pego é baixo</p>`,
+  },
+  {
+    id: 6, tipo: "destaque",
+    html: `<p class="frase caps">OS CRIMES RESULTAM DA COMBINAÇÃO DE OPORTUNIDADES, MOTIVAÇÃO E MEDIDAS INADEQUADAS DE CONTROLE</p>`,
+  },
+  {
+    id: 7, tipo: "conteudo",
+    html: `<div class="eq">
+        <span class="t">Oportunidade</span><span class="op">+</span>
+        <span class="t">Motivação</span><span class="op">−</span>
+        <span class="t ctrl">Medida de controle</span>
+      </div>
+      <p class="frase">Ameaças: Resultado</p>`,
     imagem: "img/slide-05.jpg",
     prompt: "Balança de pratos: de um lado porta aberta e pessoa determinada; do outro, mais pesado, cadeado, chave e prancheta com checklist.",
   },
   {
-    id: 6, tipo: "lista",
-    kicker: "Fator 1",
-    titulo: "Oportunidade",
-    intro: "São situações que facilitam um ato malicioso e precisam ser consideradas:",
-    itens: [
-      ["Facilidade de acesso", "Portas abertas, áreas sem identificação, entrada sem registro."],
-      ["Poucos controles", "Ninguém confere quem entrou, o que foi levado ou o que foi alterado."],
-      ["Reconhecimento do local", "Quem conhece bem a rotina e os pontos cegos tem mais chance de agir sem ser visto."],
-    ],
+    id: 8, tipo: "conteudo",
+    titulo: "OPORTUNIDADE",
+    html: `<ul class="bul">
+        <li>Facilidades de acessos</li>
+        <li>Poucos controles</li>
+        <li>Reconhecimento do local</li>
+      </ul>
+      <p class="p">São oportunidades importantes para se considerar.</p>`,
     imagem: "img/slide-06.jpg",
     prompt: "Corredor interno com porta de área restrita entreaberta e ninguém por perto; pilhas de baldes brancos com alça em paletes ao lado.",
   },
   {
-    id: 7, tipo: "cards",
-    kicker: "Fator 2",
-    titulo: "Motivações",
-    cards: [
-      ["Colaboradores", "Quando existe algum grau de insatisfação."],
-      ["Fornecedores", "Quando há desvios na qualificação."],
-      ["Visitantes", "Por questões políticas ou ideológicas."],
-    ],
+    id: 9, tipo: "conteudo",
+    titulo: "MOTIVAÇÕES",
+    html: `<ul class="bul">
+        <li><b>Colaboradores:</b> Se houver algum grau de insatisfação.</li>
+        <li><b>Fornecedores:</b> Quando há desvios na qualificação.</li>
+        <li><b>Visitantes:</b> Questões políticas e ideológicas.</li>
+      </ul>`,
     imagem: "img/slide-07.jpg",
     prompt: "Três pessoas com balões de pensamento vazios: colaborador uniformizado, motorista de fornecedor com prancheta e visitante de jaleco com crachá de visitante; injetoras ao fundo.",
   },
   {
-    id: 8, tipo: "lista",
-    kicker: "Fator 3",
-    titulo: "Medidas de controle",
-    intro: "Os controles específicos incluem:",
-    itens: [
-      ["Controle de acesso", "Quem pode entrar, onde e quando."],
-      ["Proteção das estruturas", "Cercas, portões, portas, iluminação e câmeras."],
-      ["Qualificação dos fornecedores", "Comprar só de quem atende aos nossos requisitos."],
-      ["Clima organizacional", "Equipe ouvida e satisfeita reduz motivação para sabotagem."],
-      ["Seleção e integridade dos empregados", "Contratação cuidadosa e acompanhamento."],
-    ],
+    id: 10, tipo: "conteudo",
+    titulo: "MEDIDAS DE CONTROLE",
+    html: `<p class="p">Os controles específicos incluem:</p>
+      <ul class="bul">
+        <li>Controle de acesso</li>
+        <li>Proteção das estruturas</li>
+        <li>Qualificação dos fornecedores</li>
+        <li>Clima organizacional</li>
+        <li>Seleção de integridade dos empregados</li>
+      </ul>`,
     imagem: "img/slide-08.jpg",
     prompt: "Portaria simples vista por dentro: porteiro atrás do balcão anota no livro de registro a entrada de um visitante, que recebe um crachá de visitante. Sem catraca nem leitor.",
   },
   {
-    id: 9, tipo: "passos",
-    kicker: "Implementação",
-    titulo: "Como o programa é implantado",
+    id: 11, tipo: "passos",
+    titulo: "IMPLEMENTAÇÃO FOOD DEFENSE",
     passos: [
-      ["Caracterizar", "Caracterização inicial da ameaça."],
-      ["Avaliar", "Avaliar a ameaça: o que pode acontecer e com que gravidade."],
-      ["Mitigar", "Introduzir estratégias de mitigação."],
-      ["Implementar e reavaliar", "Implementar os controles e reavaliá-los para melhorar sempre."],
+      "1. CARACTERIZAÇÃO INICIAL DA AMEAÇA",
+      "2. AVALIAR A AMEAÇA",
+      "3. INTRODUZIR ESTRATÉGIAS DE MITIGAÇÃO",
+      "4.IMPLEMENTAR OS CONTROLES E REAVALIÁ-LOS PARA MELHORAR",
     ],
     imagem: "img/slide-09.jpg",
     prompt: "Escada de quatro degraus em estilo flat com os ícones: lupa, alerta, escudo e engrenagem com seta de melhoria contínua.",
   },
   {
-    id: 10, tipo: "lista",
-    kicker: "Equipe Food Defense",
-    titulo: "Quem cuida do programa",
-    itens: [
-      ["Formação da equipe", "Colaboradores com disponibilidade para participar, evitando substituições frequentes."],
-      ["Coordenador", "Indicado pela Alta Direção."],
-      ["Poder de decisão", "Deve ser atribuído à equipe."],
-      ["Canais de comunicação", "Tem dúvida ou viu algo estranho? Fale com seu superior imediato, com o coordenador de Food Defense ou com um membro da equipe."],
-    ],
+    id: 12, tipo: "conteudo",
+    titulo: "EQUIPE FOOD DEFENSE",
+    html: `<ul class="bul sm">
+        <li>Equipe de Food Defense - Formação</li>
+        <li>Colaboradores com disponibilidade para participar</li>
+        <li>Evitar substituições frequentes</li>
+        <li>Coordenador indicado pela Alta Direção</li>
+        <li>Poder de decisão deve ser atribuído à equipe</li>
+        <li>Canais de comunicação estabelecidos: Se um funcionário tem alguma dúvida ou comentário relacionados ao programa de Food Defense, qual é o canal de comunicação:
+          <ul class="sub"><li>Superior imediato?</li><li>Coordenador de Food Defense?</li><li>Membros da equipe?</li></ul>
+        </li>
+      </ul>`,
     imagem: "img/slide-10.jpg",
     prompt: "Equipe de cinco pessoas (qualidade, manutenção, RH, TI e líder) ao redor de uma mesa com documentos e um balde branco com alça; injetoras ao fundo.",
   },
   {
-    id: 11, tipo: "lista",
-    kicker: "Equipe Food Defense",
-    titulo: "Responsabilidades",
-    itens: [
-      ["Plano eficaz", "Assegurar que um plano de Food Defense está desenvolvido e implementado."],
-      ["Nível de segurança", "Definir a segurança física com base nas avaliações de ameaças e vulnerabilidades."],
-      ["Procedimentos", "Assegurar que todos os procedimentos relacionados estão sendo seguidos."],
-      ["Desempenho", "Avaliar o sistema por meio de inspeções e auditorias."],
-      ["Apoio externo", "Chamar especialistas externos para aspectos específicos de segurança, quando necessário."],
-    ],
+    id: 13, tipo: "conteudo",
+    titulo: "EQUIPE FOOD DEFENSE - RESPONSABILIDADES",
+    html: `<ul class="bul sm">
+        <li>Assegurar que um plano eficaz de Food Defense está desenvolvido e implementado</li>
+        <li>Determinar o nível de segurança física a ser adotado com base nas avaliações de ameaças e vulnerabilidades</li>
+        <li>Assegurar que todos os procedimentos relacionados estão sendo seguidos</li>
+        <li>Avaliar o desempenho do sistema de Food Defense (inspeções e auditorias)</li>
+        <li>Experts externos podem ser necessários para auxiliar a equipe em aspectos específicos de segurança</li>
+      </ul>`,
     imagem: "img/slide-11.jpg",
     prompt: "Colaboradora com prancheta inspecionando o estoque de baldes brancos com alça empilhados em paletes.",
   },
   {
-    id: 12, tipo: "cards",
-    kicker: "O plano na prática",
-    titulo: "Avaliar, controlar e documentar",
-    cards: [
-      ["1 · Avaliação de ameaça", "Procedimento documentado que identifica ameaças, desenvolve medidas de controle e as prioriza. A empresa avalia o quanto seus produtos estão sujeitos a sabotagem, vandalismo ou terrorismo."],
-      ["2 · Medidas de controle", "Implementar controles adequados para reduzir ou eliminar as ameaças identificadas."],
-      ["3 · Planos", "Políticas, procedimentos e registros ficam reunidos no plano de Food Defense, apoiado pelo sistema de gestão de segurança de alimentos e em conformidade com a legislação."],
-    ],
+    id: 14, tipo: "conteudo",
+    titulo: "Avaliação de ameaça:",
+    html: `<p class="p">1) A organização deve documentar, estabelecer e manter um procedimento documentado de avaliação das ameaças que:</p>
+      <ul class="bul sm letras">
+        <li>identifica potenciais ameaças,</li>
+        <li>desenvolve medidas de controle e</li>
+        <li>prioriza-os contra ameaças identificadas.</li>
+      </ul>
+      <p class="p">A fim de identificar as ameaças <b>a organização deve avaliar a susceptibilidade dos seus produtos</b> para potenciais atos de sabotagem, vandalismo e/ou terrorismo.</p>`,
     imagem: "img/slide-12.jpg",
     prompt: "Pasta de procedimentos aberta com checklist e carimbo de aprovado, ao lado de um balde branco com alça.",
   },
   {
-    id: 13, tipo: "chips",
-    kicker: "Área de controle",
+    id: 15, tipo: "conteudo",
+    html: `<p class="p"><b>2) Medidas de Controle</b><br>A organização deve implementar medidas de controle adequadas para reduzir ou eliminar as ameaças identificadas.</p>
+      <p class="p"><b>3) Planos</b></p>
+      <ul class="bul sm letras">
+        <li>Todas as políticas, procedimentos e registros devem estar incluídos em um plano de <i>Food Defense</i> apoiado pelo sistema de gerenciamento de segurança de alimentos da organização e para todos os seus produtos.</li>
+        <li>O plano deve cumprir com legislação aplicável.</li>
+      </ul>`,
+  },
+  {
+    id: 16, tipo: "conteudo",
     titulo: "Edificação e instalações",
-    chips: [
-      "Cercas e portões: localização, altura, tipo e instalação",
-      "Estacionamento de empregados e visitantes",
-      "Iluminação externa e interna",
-      "CFTV: tipos de câmera, gravação e localização",
-      "Sistemas de detecção de intrusos",
-      "Serviços de guarda",
-      "Sistema de abastecimento de água",
-      "Acesso a telhados",
-      "Portas externas",
-    ],
+    html: `<ul class="bul sm">
+        <li>Cercas e portões - localização, altura, tipo e instalação</li>
+        <li>Estacionamento de empregados e visitantes</li>
+        <li>Iluminação externa e interna</li>
+        <li>Circuito Fechado de Televisão (CFTV) – tipos de câmera, sistemas de registro e considerações quanto à localização</li>
+        <li>Sistemas de detecção de intrusos</li>
+        <li>Serviços de guarda</li>
+        <li>Sistema de abastecimento de água</li>
+        <li>Acesso a telhados</li>
+        <li>Portas externas</li>
+      </ul>`,
     imagem: "img/slide-13.jpg",
     prompt: "Ícones sem mostrar o prédio: portão com cadeado, poste de iluminação, porta externa trancada, caixa d'água com tampa trancada e escada do telhado com corrente.",
   },
   {
-    id: 14, tipo: "chips",
-    kicker: "Área de controle",
-    titulo: "Controle de acesso",
-    intro: "O tipo de controle segue o princípio da proporcionalidade: avaliar custo × benefício.",
-    chips: [
-      "Regras para visitantes",
-      "Sinalização de acesso restrito",
-      "Chaves com inventário e regra para cópias",
-      "Cartões de acesso",
-      "Códigos de acesso",
-      "Cartões de aproximação",
-      "Leitores biométricos",
-      "Bloqueio de acessos em demissões",
-    ],
+    id: 17, tipo: "conteudo",
+    titulo: "Controle de Acesso",
+    html: `<p class="p">Consideração deve ser feita aos tipos de controles de acesso (Princípio da Proporcionalidade) – avaliar custo X benefício</p>
+      <ul class="bul sm">
+        <li>Regras para visitantes</li>
+        <li>Sinalizações de acesso restrito</li>
+        <li>Acesso por chaves (controles: inventário, regras para duplicação)</li>
+        <li>Cartões de acesso</li>
+        <li>Códigos de acesso</li>
+        <li>Cartões de aproximação</li>
+        <li>Leitores biométricos</li>
+        <li>Demissões</li>
+      </ul>`,
     imagem: "img/slide-14.jpg",
     prompt: "Colaborador abrindo com chave comum a porta de uma área restrita (placa só com pictograma de mão); quadro de chaves fechado na parede. Sem leitor de crachá.",
   },
   {
-    id: 15, tipo: "lista",
-    kicker: "Área de controle",
-    titulo: "Armazenamento e transporte",
-    itens: [
-      ["Motoristas", "Controle de acesso, regras e locais específicos."],
-      ["Materiais recebidos", "Conferir lacres, identificação e quantidades com a documentação; sinais de adulteração na embalagem e desvios de temperatura."],
-      ["Estocagem", "Quantidades, embalagens adulteradas, temperaturas, pessoas ou materiais estranhos. Atenção aos estoques a granel."],
-      ["Vandalismo e químicos", "Observar sinais de vandalismo. Produtos químicos com acesso e uso controlados, inventário e descarte do que não é necessário."],
-      ["Veículos", "Condições, materiais estranhos, odores e lacres: Formulário de Vistoria dos Veículos de Carregamento e Descarregamento."],
-    ],
+    id: 18, tipo: "conteudo",
+    titulo: "Segurança para Armazenamento e Transporte",
+    html: `<ul class="bul xs">
+        <li>Motoristas (controle de acesso, regras e locais específicos)</li>
+        <li>Materiais recebidos (lacres, identificação e quantidades de acordo com documentação, sinais de adulteração de embalagens, desvios de temperatura – intencionais ou não).</li>
+        <li>Estocagem de Produtos (quantidades, adulterações de embalagens, temperaturas, presença de pessoas ou materiais estranhos). Estoques granel.</li>
+        <li>Sinais de vandalismo</li>
+        <li>Armazenamento de produtos químicos (controle do acesso e uso, inventários, eliminação de produtos químicos desnecessários)</li>
+        <li>Condições de veículos (condições, materiais estranhos, odores, lacres) – Formulário de Vistoria dos Veículos de Carregamento e Descarregamento</li>
+      </ul>`,
     imagem: "img/slide-15.jpg",
     prompt: "Doca com caminhão baú aberto; colaborador confere o lacre com prancheta; paletes de baldes brancos com alça ao lado.",
   },
   {
-    id: 16, tipo: "lista",
-    kicker: "Área de controle",
-    titulo: "Pessoal e Recursos Humanos",
-    itens: [
-      ["Seleção", "Histórico, antecedentes e referências de trabalhos anteriores."],
-      ["Comportamento", "Avaliação de comportamentos agressivos no trabalho."],
-      ["Uniformes, armários e vestiários", "Política de uniformes e inspeção periódica de armários e vestiários."],
-      ["Treinamento e conscientização", "Entender o porquê do programa e colaborar. Exemplo: avisar quando houver pessoas estranhas nas áreas."],
-      ["Clima organizacional", "Acompanhado como indicador."],
-    ],
+    id: 19, tipo: "conteudo",
+    titulo: "Segurança de Pessoal e Recursos Humanos",
+    html: `<ul class="bul xs">
+        <li>Seleção de novos empregados (históricos, antecedentes, referências de trabalhos anteriores)</li>
+        <li>Avaliação de comportamentos agressivos no trabalho</li>
+        <li>Controles de acesso</li>
+        <li>Política de uniformes</li>
+        <li>Políticas para armários e vestiários (incluindo inspeção periódica)</li>
+        <li>Treinamento e conscientização básicos em Food Defense: compreensão do porque dos programas e estímulo a colaborar. Ex. notificação de pessoas estranhas nas áreas</li>
+        <li>Avaliação de clima organizacional: indicador</li>
+      </ul>`,
     imagem: "img/slide-16.jpg",
     prompt: "Sala de treinamento com colaboradores de uniforme e touca assistindo a uma apresentação de formas abstratas.",
   },
   {
-    id: 17, tipo: "lista",
-    kicker: "Área de controle",
-    titulo: "Relação com fornecedores",
-    itens: [
-      ["Comunicar requisitos", "Food Defense faz parte dos requisitos de fornecimento."],
-      ["Parceria", "Postura positiva e cooperativa com o fornecedor sobre o tema."],
-      ["Auditorias", "Estimular a avaliação de ameaças e controles no fornecedor, de forma proporcional, sem impor regras muito específicas."],
-      ["Requisitos específicos", "Transporte, lacração, identificação e rastreabilidade, entre outros."],
-      ["Terceiros dentro da empresa", "Controle de acesso, identificação e orientações gerais."],
-    ],
+    id: 20, tipo: "conteudo",
+    titulo: "Relação com Fornecedores",
+    html: `<ul class="bul xs">
+        <li>Comunicação ao fornecedores sobre os requisitos relacionados a Food Defense como parte dos requisitos de fornecimento</li>
+        <li>Postura positiva e cooperativa junto ao fornecedor com relação ao tema</li>
+        <li>Auditorias: não impor regras muito específicas para as instalações do fornecedor. Estimular a implementação da avaliação de ameaças e vulnerabilidades e de medidas de controle de acordo com o princípio de proporcionalidade</li>
+        <li>Requerimentos específicos podem ser adotados em alguns temas. Ex. transporte, lacração, identificação, rastreabilidade e outros pertinentes</li>
+        <li>Terceiros que operam dentro da organização: controles de acesso, identificação e orientações gerais</li>
+      </ul>`,
     imagem: "img/slide-17.jpg",
     prompt: "Aperto de mão entre colaborador e fornecedor no recebimento, com sacarias de resina plástica ao fundo.",
   },
   {
-    id: 18, tipo: "lista",
-    kicker: "Área de controle",
-    titulo: "Tecnologia da Informação",
-    itens: [
-      ["Regras documentadas", "Procedimentos de segurança da informação."],
-      ["Informação também é risco", "Formulações, controles de processo e conhecimento do processo produtivo podem facilitar uma sabotagem."],
-      ["Áreas críticas", "Locais com computadores ou servidores têm acesso controlado."],
-      ["Responsabilidade de todos", "Não compartilhe senhas e bloqueie a tela ao sair. A equipe de TI pode fazer parte da Equipe de Food Defense."],
-    ],
+    id: 21, tipo: "conteudo",
+    titulo: "Segurança Tecnologia da Informação",
+    html: `<ul class="bul sm">
+        <li>Procedimentos e regras documentados para segurança de Tecnologia de Informação;</li>
+        <li>Acesso a informação também pode por em risco o produto. Ex. formulações, controles de processo, aumento do domínio e do conhecimento sobre o processo produtivo aumentando o potencial de sabotagens;</li>
+        <li>Áreas com acesso a computadores ou servidores devem ser consideradas críticas (controle de acesso).</li>
+        <li>A responsabilidade é de todos.</li>
+        <li>Considerar a inclusão de pessoal de TI na Equipe de Food Defense.</li>
+      </ul>`,
     imagem: "img/slide-18.jpg",
     prompt: "Computador do setor de produção com a tela bloqueada (cadeado); injetora de plástico ao fundo.",
   },
   {
-    id: 19, tipo: "lista",
-    kicker: "Área de controle",
-    titulo: "Rastreabilidade e recall",
-    intro: "A rastreabilidade conversa com o Food Defense. Em caso de sabotagem, é preciso responder:",
-    itens: [
-      ["Quem estava no processo?", "É possível rastrear os operadores de cada etapa?"],
-      ["Matéria-prima suspeita", "Rastrear lotes de matéria-prima."],
-      ["Cruzar registros", "Horário do processo × registro de acesso × imagens das câmeras."],
-      ["Lotes afetados", "Identificar os lotes de produto final para facilitar o recolhimento (recall)."],
-    ],
+    id: 22, tipo: "conteudo",
+    titulo: "Rastreabilidade e Recall",
+    html: `<ul class="bul sm">
+        <li>Procedimento de rastreabilidade implementado e correlacionado com o programa de Food Defense, onde aplicável. Exemplos:</li>
+        <li>No caso de sabotagens em processo é possível rastrear os operadores relacionados às diferentes etapas?</li>
+        <li>Rastreabilidade de matérias-primas suspeitas</li>
+        <li>Horários de processo X registros de acesso de pessoal X registros de câmera</li>
+        <li>Lotes de produtos finais afetados para facilitar os processos de recolhimento e recall.</li>
+      </ul>`,
     imagem: "img/slide-19.jpg",
     prompt: "Colaborador anotando na prancheta o lote da etiqueta de uma pilha de baldes com alça; acima, linha do tempo: matéria-prima, injetora, estoque e caminhão.",
   },
   {
-    id: 20, tipo: "cards",
-    kicker: "Área de controle",
-    titulo: "Gestão de crises e emergências",
-    intro: "Diante de uma ameaça ou ataque: como a empresa gerencia a situação, que ações imediatas toma e quem é notificado, incluindo órgãos reguladores. Todo procedimento de crise considera:",
-    cards: [
-      ["Coordenação", "Quem lidera e quem faz o quê."],
-      ["Controle", "Isolar, segregar e conter o problema."],
-      ["Comunicação", "Avisar as pessoas certas, na hora certa."],
-    ],
+    id: 23, tipo: "conteudo",
+    titulo: "Gestão de Crises e Resposta a Emergências",
+    html: `<p class="p">No caso de uma notificação de ameaça ou ataque:</p>
+      <ul class="bul sm">
+        <li>Como a organização gerencia a situação?</li>
+        <li>Que ações imediatas são tomadas?</li>
+        <li>Quem é notificado? Organismos regulamentares são envolvidos?</li>
+      </ul>
+      <p class="p">Sempre considerar os seguintes aspectos em um procedimento de gestão de crises:</p>
+      <ul class="bul sm">
+        <li>Coordenação</li>
+        <li>Controle</li>
+        <li>Comunicação</li>
+      </ul>`,
     imagem: "img/slide-20.jpg",
     prompt: "Líder coordenando; um colaborador isola paletes de baldes com fita zebrada e outro fala ao telefone.",
   },
   {
-    id: 21, tipo: "cards",
-    kicker: "Verificação",
-    titulo: "Como sabemos que funciona",
-    cards: [
-      ["Auditoria interna", "A própria empresa verifica se o programa está sendo cumprido."],
-      ["Auditoria externa", "Clientes e certificadoras avaliam o programa."],
-      ["Melhoria contínua", "O que for encontrado vira ação para melhorar."],
-    ],
+    id: 24, tipo: "conteudo",
+    titulo: "VERIFICAÇÃO DO PROGRAMA FOOD DEFENSE",
+    html: `<ul class="bul check grande">
+        <li><b>Auditoria Interna</b></li>
+        <li><b>Auditoria Externa</b></li>
+        <li><b>Melhoria Contínua do Programa</b></li>
+      </ul>`,
     imagem: "img/slide-21.jpg",
     prompt: "Auditora com prancheta e colaborador caminhando entre injetoras de plástico, com seta circular de melhoria contínua acima.",
-  },
-  {
-    id: 22, tipo: "atitudes",
-    kicker: "No seu dia a dia",
-    titulo: "O que depende de você",
-    itens: [
-      "Use sempre o crachá e não empreste seu acesso a ninguém.",
-      "Não deixe portas, portões ou áreas restritas abertas.",
-      "Viu alguém estranho ou sem identificação? Avise seu superior imediato.",
-      "Desconfie de lacres rompidos ou embalagens violadas e comunique.",
-      "Não compartilhe senhas nem informações do processo.",
-      "Produtos químicos só no local certo, com controle.",
-    ],
-    imagem: "img/slide-22.jpg",
-    prompt: "Colaborador de uniforme e touca sorrindo e apontando para o crachá; ícones ao redor: porta fechada, olho, lacre, cadeado e balão de conversa.",
   },
 ];
 
