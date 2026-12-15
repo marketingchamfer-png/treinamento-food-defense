@@ -10,11 +10,13 @@
    ========================================================= */
 
 const ESTILO_IMAGEM =
-  "Estilo: ilustração editorial corporativa, limpa e moderna, traço simples, " +
+  "Estilo: ilustração editorial corporativa, limpa, traço simples, " +
   "paleta azul-marinho (#003366), branco e cinza-claro, com um único detalhe em laranja (#F5A800). " +
-  "Ambiente de fábrica de embalagens plásticas para alimentos (potes e baldes de PP). " +
-  "Pessoas com uniforme, touca e crachá. Formato horizontal 4:3, fundo claro, " +
-  "SEM nenhum texto, letra ou logotipo na imagem.";
+  "Indústria de embalagens plásticas com máquinas injetoras. Pessoas com uniforme azul-marinho e touca. " +
+  "REGRAS: a única embalagem que pode aparecer é o balde plástico branco redondo com tampa e alça fina " +
+  "(usar foto do balde como referência); sem potes, copos ou caixas; sem catraca, leitor de crachá, " +
+  "cartão de aproximação ou biometria; não mostrar a fachada da fábrica. " +
+  "Formato horizontal 4:3, fundo claro, SEM nenhum texto, letra ou logotipo na imagem.";
 
 const SLIDES = [
   {
@@ -23,7 +25,7 @@ const SLIDES = [
     titulo: "Food Defense",
     subtitulo: "Defesa dos alimentos: como cada um de nós protege o produto, a empresa e o cliente contra atos intencionais.",
     imagem: "img/slide-01.jpg",
-    prompt: "Cena ampla de uma linha de produção de potes plásticos brancos para alimentos, colaboradores de uniforme azul, touca e crachá trabalhando com atenção; um escudo de proteção sutil e translúcido envolve a linha, transmitindo segurança e cuidado.",
+    prompt: "Dois colaboradores de uniforme azul-marinho e touca ao lado de uma máquina injetora de plástico, retirando baldes brancos com alça e empilhando-os em um palete; um escudo translúcido sutil envolve a cena.",
   },
   {
     id: 2, tipo: "frase",
@@ -32,7 +34,7 @@ const SLIDES = [
     frase: "São os procedimentos adotados para prevenir atos maliciosos e de sabotagem feitos com a intenção de prejudicar a empresa.",
     nota: "A diferença para os outros programas é a palavra-chave: intenção. Aqui falamos de alguém que quer causar dano de propósito.",
     imagem: "img/slide-02.jpg",
-    prompt: "Uma mão enluvada protegendo uma pilha de potes plásticos para alimentos, enquanto uma sombra suspeita ao fundo é barrada por um escudo; clima de proteção, não de medo.",
+    prompt: "Mão com luva protegendo, por cima da tampa, um balde branco com alça sobre uma bancada; ao fundo, uma sombra suspeita é barrada por um escudo.",
   },
   {
     id: 3, tipo: "lista",
@@ -44,7 +46,7 @@ const SLIDES = [
       ["Controlar o acesso e verificar com frequência", "Controlar quem entra em materiais, processos, serviços e instalações para dissuadir, detectar e impedir ataques ao abastecimento de alimentos e bebidas."],
     ],
     imagem: "img/slide-03.jpg",
-    prompt: "Três ícones grandes lado a lado em estilo flat: um cadeado sobre um pote plástico, uma lupa sobre uma planta de fábrica e uma catraca de acesso com crachá.",
+    prompt: "Três ícones em círculos: cadeado na frente de um balde com alça, lupa sobre uma planta baixa de galpão e porta fechada com chave.",
   },
   {
     id: 4, tipo: "frase",
@@ -53,7 +55,7 @@ const SLIDES = [
     frase: "O plano estuda as ameaças e planeja mitigações para controlar as ameaças significativas.",
     nota: "Primeiro entendemos o que pode acontecer; depois decidimos o que fazer para que não aconteça.",
     imagem: "img/slide-04.jpg",
-    prompt: "Equipe de três pessoas em uma sala de reunião da fábrica analisando um mapa da planta industrial pendurado na parede, com marcações de pontos críticos.",
+    prompt: "Três colaboradores analisando uma planta baixa do galpão presa na parede, com pontos marcados em laranja.",
   },
   {
     id: 5, tipo: "equacao",
@@ -64,7 +66,7 @@ const SLIDES = [
     resultado: "Ameaça",
     nota: "Os crimes resultam da combinação de oportunidade, motivação e medidas inadequadas de controle. Quando o controle é forte, a ameaça diminui.",
     imagem: "img/slide-05.jpg",
-    prompt: "Ilustração conceitual de uma balança: de um lado uma porta aberta e uma pessoa determinada (oportunidade e motivação), do outro um cadeado, uma câmera e um crachá (controle) pesando mais.",
+    prompt: "Balança de pratos: de um lado porta aberta e pessoa determinada; do outro, mais pesado, cadeado, chave e prancheta com checklist.",
   },
   {
     id: 6, tipo: "lista",
@@ -77,7 +79,7 @@ const SLIDES = [
       ["Reconhecimento do local", "Quem conhece bem a rotina e os pontos cegos tem mais chance de agir sem ser visto."],
     ],
     imagem: "img/slide-06.jpg",
-    prompt: "Corredor de uma fábrica com uma porta de acesso restrito entreaberta e sem ninguém por perto, iluminação um pouco mais fria, transmitindo vulnerabilidade.",
+    prompt: "Corredor interno com porta de área restrita entreaberta e ninguém por perto; pilhas de baldes brancos com alça em paletes ao lado.",
   },
   {
     id: 7, tipo: "cards",
@@ -89,7 +91,7 @@ const SLIDES = [
       ["Visitantes", "Por questões políticas ou ideológicas."],
     ],
     imagem: "img/slide-07.jpg",
-    prompt: "Três silhuetas lado a lado: um colaborador de uniforme, um motorista de fornecedor com prancheta e um visitante com crachá de visitante, cada um com um balão de pensamento vazio.",
+    prompt: "Três pessoas com balões de pensamento vazios: colaborador uniformizado, motorista de fornecedor com prancheta e visitante de jaleco com crachá de visitante; injetoras ao fundo.",
   },
   {
     id: 8, tipo: "lista",
@@ -104,7 +106,7 @@ const SLIDES = [
       ["Seleção e integridade dos empregados", "Contratação cuidadosa e acompanhamento."],
     ],
     imagem: "img/slide-08.jpg",
-    prompt: "Portaria de fábrica moderna com catraca, leitor de crachá, câmera de segurança no alto e um vigilante cumprimentando um colaborador que entra.",
+    prompt: "Portaria simples vista por dentro: porteiro atrás do balcão anota no livro de registro a entrada de um visitante, que recebe um crachá de visitante. Sem catraca nem leitor.",
   },
   {
     id: 9, tipo: "passos",
@@ -117,7 +119,7 @@ const SLIDES = [
       ["Implementar e reavaliar", "Implementar os controles e reavaliá-los para melhorar sempre."],
     ],
     imagem: "img/slide-09.jpg",
-    prompt: "Escada de quatro degraus em estilo flat, cada degrau com um ícone: lupa, gráfico de alerta, escudo e engrenagem com seta circular de melhoria contínua.",
+    prompt: "Escada de quatro degraus em estilo flat com os ícones: lupa, alerta, escudo e engrenagem com seta de melhoria contínua.",
   },
   {
     id: 10, tipo: "lista",
@@ -130,7 +132,7 @@ const SLIDES = [
       ["Canais de comunicação", "Tem dúvida ou viu algo estranho? Fale com seu superior imediato, com o coordenador de Food Defense ou com um membro da equipe."],
     ],
     imagem: "img/slide-10.jpg",
-    prompt: "Pequena equipe multidisciplinar de fábrica (qualidade, manutenção, RH, TI) em pé ao redor de uma mesa, um líder ao centro, clima colaborativo.",
+    prompt: "Equipe de cinco pessoas (qualidade, manutenção, RH, TI e líder) ao redor de uma mesa com documentos e um balde branco com alça; injetoras ao fundo.",
   },
   {
     id: 11, tipo: "lista",
@@ -144,7 +146,7 @@ const SLIDES = [
       ["Apoio externo", "Chamar especialistas externos para aspectos específicos de segurança, quando necessário."],
     ],
     imagem: "img/slide-11.jpg",
-    prompt: "Colaboradora com prancheta fazendo inspeção em uma área de armazenamento de potes plásticos, marcando itens em um checklist.",
+    prompt: "Colaboradora com prancheta inspecionando o estoque de baldes brancos com alça empilhados em paletes.",
   },
   {
     id: 12, tipo: "cards",
@@ -156,7 +158,7 @@ const SLIDES = [
       ["3 · Planos", "Políticas, procedimentos e registros ficam reunidos no plano de Food Defense, apoiado pelo sistema de gestão de segurança de alimentos e em conformidade com a legislação."],
     ],
     imagem: "img/slide-12.jpg",
-    prompt: "Pasta de documentos aberta sobre uma mesa com procedimentos, um checklist e um carimbo de aprovado, ao lado de um pote plástico.",
+    prompt: "Pasta de procedimentos aberta com checklist e carimbo de aprovado, ao lado de um balde branco com alça.",
   },
   {
     id: 13, tipo: "chips",
@@ -174,7 +176,7 @@ const SLIDES = [
       "Portas externas",
     ],
     imagem: "img/slide-13.jpg",
-    prompt: "Vista externa de uma fábrica de embalagens à noite, bem iluminada, com cerca, portão fechado, câmeras nas quinas do prédio e caixa d'água protegida.",
+    prompt: "Ícones sem mostrar o prédio: portão com cadeado, poste de iluminação, porta externa trancada, caixa d'água com tampa trancada e escada do telhado com corrente.",
   },
   {
     id: 14, tipo: "chips",
@@ -192,7 +194,7 @@ const SLIDES = [
       "Bloqueio de acessos em demissões",
     ],
     imagem: "img/slide-14.jpg",
-    prompt: "Colaborador aproximando o crachá de um leitor ao lado de uma porta com placa de acesso restrito (placa sem texto legível, só pictograma).",
+    prompt: "Colaborador abrindo com chave comum a porta de uma área restrita (placa só com pictograma de mão); quadro de chaves fechado na parede. Sem leitor de crachá.",
   },
   {
     id: 15, tipo: "lista",
@@ -206,7 +208,7 @@ const SLIDES = [
       ["Veículos", "Condições, materiais estranhos, odores e lacres: Formulário de Vistoria dos Veículos de Carregamento e Descarregamento."],
     ],
     imagem: "img/slide-15.jpg",
-    prompt: "Doca de carregamento com um caminhão baú aberto, colaborador conferindo o lacre da porta com uma prancheta, paletes de baldes plásticos ao lado.",
+    prompt: "Doca com caminhão baú aberto; colaborador confere o lacre com prancheta; paletes de baldes brancos com alça ao lado.",
   },
   {
     id: 16, tipo: "lista",
@@ -220,7 +222,7 @@ const SLIDES = [
       ["Clima organizacional", "Acompanhado como indicador."],
     ],
     imagem: "img/slide-16.jpg",
-    prompt: "Sala de treinamento da fábrica com colaboradores uniformizados assistindo a uma apresentação, ambiente acolhedor e atento.",
+    prompt: "Sala de treinamento com colaboradores de uniforme e touca assistindo a uma apresentação de formas abstratas.",
   },
   {
     id: 17, tipo: "lista",
@@ -234,7 +236,7 @@ const SLIDES = [
       ["Terceiros dentro da empresa", "Controle de acesso, identificação e orientações gerais."],
     ],
     imagem: "img/slide-17.jpg",
-    prompt: "Aperto de mão entre um representante da fábrica e um fornecedor na recepção de materiais, com sacarias de resina plástica ao fundo.",
+    prompt: "Aperto de mão entre colaborador e fornecedor no recebimento, com sacarias de resina plástica ao fundo.",
   },
   {
     id: 18, tipo: "lista",
@@ -247,7 +249,7 @@ const SLIDES = [
       ["Responsabilidade de todos", "Não compartilhe senhas e bloqueie a tela ao sair. A equipe de TI pode fazer parte da Equipe de Food Defense."],
     ],
     imagem: "img/slide-18.jpg",
-    prompt: "Computador de chão de fábrica com tela bloqueada e ícone de cadeado, ao lado de um painel de máquina injetora.",
+    prompt: "Computador do setor de produção com a tela bloqueada (cadeado); injetora de plástico ao fundo.",
   },
   {
     id: 19, tipo: "lista",
@@ -261,7 +263,7 @@ const SLIDES = [
       ["Lotes afetados", "Identificar os lotes de produto final para facilitar o recolhimento (recall)."],
     ],
     imagem: "img/slide-19.jpg",
-    prompt: "Etiqueta de lote em uma caixa de potes plásticos sendo lida por um leitor de código de barras, com linhas conectando a uma linha do tempo do processo.",
+    prompt: "Colaborador anotando na prancheta o lote da etiqueta de uma pilha de baldes com alça; acima, linha do tempo: matéria-prima, injetora, estoque e caminhão.",
   },
   {
     id: 20, tipo: "cards",
@@ -274,7 +276,7 @@ const SLIDES = [
       ["Comunicação", "Avisar as pessoas certas, na hora certa."],
     ],
     imagem: "img/slide-20.jpg",
-    prompt: "Sala de crise da fábrica com uma líder ao centro coordenando, um colaborador isolando paletes com fita de segregação e outro ao telefone.",
+    prompt: "Líder coordenando; um colaborador isola paletes de baldes com fita zebrada e outro fala ao telefone.",
   },
   {
     id: 21, tipo: "cards",
@@ -286,7 +288,7 @@ const SLIDES = [
       ["Melhoria contínua", "O que for encontrado vira ação para melhorar."],
     ],
     imagem: "img/slide-21.jpg",
-    prompt: "Auditora com prancheta e colaborador caminhando pela fábrica verificando pontos, com uma seta circular de melhoria contínua em destaque.",
+    prompt: "Auditora com prancheta e colaborador caminhando entre injetoras de plástico, com seta circular de melhoria contínua acima.",
   },
   {
     id: 22, tipo: "atitudes",
@@ -301,7 +303,7 @@ const SLIDES = [
       "Produtos químicos só no local certo, com controle.",
     ],
     imagem: "img/slide-22.jpg",
-    prompt: "Colaborador de uniforme sorrindo e apontando para o próprio crachá, com pequenos ícones ao redor: porta fechada, olho atento, lacre, cadeado e balão de conversa.",
+    prompt: "Colaborador de uniforme e touca sorrindo e apontando para o crachá; ícones ao redor: porta fechada, olho, lacre, cadeado e balão de conversa.",
   },
 ];
 
