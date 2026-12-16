@@ -344,13 +344,13 @@ const QUESTOES = [
     ], certa: 0,
   },
   {
-    p: "Você vê uma pessoa sem crachá circulando na produção. O que deve fazer?",
+    p: "Cite um dos métodos de verificação do programa de Food Defense:",
     a: [
-      "Ignorar, porque não é sua função.",
-      "Esperar o fim do turno para comentar com um colega.",
-      "Abordar a pessoa de forma agressiva.",
-      "Comunicar imediatamente o superior imediato ou a Equipe de Food Defense.",
-    ], certa: 3,
+      "Solicitar a parada de máquina;",
+      "Auditoria interna;",
+      "Não Comunicar problemas;",
+      "Deixar as portas abertas;",
+    ], certa: 1,
   },
   {
     p: "Qual das opções é uma MEDIDA DE CONTROLE do Food Defense?",
